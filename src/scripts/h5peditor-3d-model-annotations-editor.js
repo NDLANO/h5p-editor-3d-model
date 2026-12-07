@@ -46,7 +46,10 @@ export default class threeDModelAnnotationsEditor {
 
     // Instantiate original field (or create your own and call setValue)
     this.fieldInstance = new H5PEditor.widgets[this.field.type](
-      this.parent, this.field, this.params, this.setValue
+      this.parent,
+      this.field,
+      this.params,
+      this.setValue
     );
     this.fieldInstance.appendTo(this.$container);
 
@@ -66,7 +69,8 @@ export default class threeDModelAnnotationsEditor {
     this.$errors = this.$container.find('.h5p-errors');
 
     this.modelFieldInstance = H5PEditor.findField(
-      this.field.threeDModelAnnotations.modelFileField, this.parent
+      this.field.threeDModelAnnotations.modelFileField,
+      this.parent
     );
 
     if (!this.modelFieldInstance) {
@@ -80,7 +84,8 @@ export default class threeDModelAnnotationsEditor {
     // Hide annotations when model is hidden
     this.modelFieldInstance.on('previewVisibilityChanged', (event) => {
       this.$container.get(0).classList.toggle(
-        'display-none', !event.data.visibility
+        'display-none',
+        !event.data.visibility
       );
     });
 
@@ -288,7 +293,8 @@ export default class threeDModelAnnotationsEditor {
       inputWrapper.classList.add('h5p-annotation-input-wrapper');
 
       textFieldInstance.$item.get(0).insertBefore(
-        inputWrapper, textFieldInstance.$input.get(0)
+        inputWrapper,
+        textFieldInstance.$input.get(0)
       );
 
       inputWrapper.append(textFieldInstance.$input.get(0));
@@ -359,8 +365,8 @@ export default class threeDModelAnnotationsEditor {
         this.modelFieldInstance.off('modelClicked');
 
         if (!event.target.classList.contains(
-          'h5p-3d-model-add-annotation-button')
-        ) {
+          'h5p-3d-model-add-annotation-button'
+        )) {
           // Deactivate annotation button
           this.setActiveAnnotationButton();
         }

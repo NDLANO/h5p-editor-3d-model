@@ -72,7 +72,8 @@ export default class threeDModelEditor extends H5P.EventDispatcher {
     );
 
     this.filePreview.parentNode.insertBefore(
-      this.preview.getDOM(), this.filePreview
+      this.preview.getDOM(),
+      this.filePreview
     );
 
     this.filePreview.style.clear = 'none';
@@ -90,7 +91,8 @@ export default class threeDModelEditor extends H5P.EventDispatcher {
     });
 
     this.resizeButton.setAttribute(
-      'aria-label', H5PEditor.t('H5PEditor.ThreeDModel', 'sizeUp')
+      'aria-label',
+      H5PEditor.t('H5PEditor.ThreeDModel', 'sizeUp')
     );
 
     this.filePreview.after(this.resizeButton);
@@ -102,7 +104,8 @@ export default class threeDModelEditor extends H5P.EventDispatcher {
     this.parent.ready( () => {
       const container = this.$container.get(0);
       container.parentNode.insertBefore(
-        this.dropzone.getDOM(), container.nextSibling
+        this.dropzone.getDOM(),
+        container.nextSibling
       );
     });
 
@@ -430,9 +433,18 @@ export default class threeDModelEditor extends H5P.EventDispatcher {
    */
   buildModelA11y() {
     const a11yProps = [
-      'back', 'front', 'left', 'right',
-      'lower-back', 'lower-front', 'lower-left', 'lower-right',
-      'upper-back', 'upper-front', 'upper-left', 'upper-right',
+      'back',
+      'front',
+      'left',
+      'right',
+      'lower-back',
+      'lower-front',
+      'lower-left',
+      'lower-right',
+      'upper-back',
+      'upper-front',
+      'upper-left',
+      'upper-right',
       'interaction-prompt'
     ];
 

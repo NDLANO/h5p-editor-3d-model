@@ -217,9 +217,18 @@ export default class ThreeDModel {
    */
   buildA11y(params = {}) {
     const a11yProps = [
-      'back', 'front', 'left', 'right',
-      'lower-back', 'lower-front', 'lower-left', 'lower-right',
-      'upper-back', 'upper-front', 'upper-left', 'upper-right',
+      'back',
+      'front',
+      'left',
+      'right',
+      'lower-back',
+      'lower-front',
+      'lower-left',
+      'lower-right',
+      'upper-back',
+      'upper-front',
+      'upper-left',
+      'upper-right',
       'interaction-prompt'
     ];
 
